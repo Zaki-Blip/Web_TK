@@ -33,7 +33,7 @@
                         <span class="fw-semibold d-block">{{ $item->title }}</span>
                         <span class="text-muted-soft small">{{ \Illuminate\Support\Str::limit($item->caption, 60) }}</span>
                     </td>
-                    <td>{{ $item->category ?: '—' }}</td>
+                    <td>{{ $item->category ?: '-' }}</td>
                     <td>{{ $item->sort_order }}</td>
                     <td>
                         <x-admin.status-badge :state="$item->is_published ? 'published' : 'draft'" />

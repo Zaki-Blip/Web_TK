@@ -1,6 +1,6 @@
 # Struktur Database
 
-Database: MySQL 8, nama `tk_angkasa8_db`, charset `utf8mb4`.
+Database: MySQL 8, nama `website_tk_db`, charset `utf8mb4`.
 Semua tabel dibuat lewat migrasi di `database/migrations/`.
 
 ## Ringkasan tabel
@@ -136,11 +136,11 @@ berita berdiri sendiri. Yang berelasi hanya tabel infrastruktur Laravel
 | Seeder | Isi |
 |---|---|
 | `DatabaseSeeder` | Profil + pengaturan situs netral, PPDB kosong. Tanpa akun/konten. |
-| `DemoSeeder` | Konten demo berlabel `[CONTOH]`; aman dijalankan berulang (`updateOrCreate`). |
+| `DummyDataSeeder` | Data dummy lengkap: profil, pengaturan situs, PPDB, 6 program, 6 fasilitas, 12 galeri, 6 berita, logo, dan ilustrasi. Mengganti isi tabel konten; akun admin tidak diubah. |
 
 Perintah:
 
 ```powershell
 php artisan migrate --seed                          # data awal netral
-php artisan db:seed --class=DemoSeeder              # data demo
+php artisan db:seed --class=DummyDataSeeder         # isi konten dummy untuk demo
 ```

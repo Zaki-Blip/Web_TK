@@ -26,7 +26,7 @@ Render (Docker: PHP 8.3 + Apache)  ──►  MySQL eksternal (Aiven/TiDB)
 ## 1. Siapkan Cloudflare R2
 
 1. Buat akun Cloudflare → menu **R2** → **Create bucket**.
-   Nama bucket: `tk-angkasa8`, region `Automatic`.
+   Nama bucket: `website-tk`, region `Automatic`.
 2. Buka bucket → **Settings** → **Public access** → aktifkan
    **R2.dev subdomain**. Catat URL publiknya, mis.
    `https://pub-xxxxxxxx.r2.dev`.
@@ -39,17 +39,17 @@ Render (Docker: PHP 8.3 + Apache)  ──►  MySQL eksternal (Aiven/TiDB)
 
 ## 2. Siapkan MySQL
 
-### Opsi A — Aiven (1 GB gratis)
+### Opsi A: Aiven (1 GB gratis)
 
 1. Buat service **MySQL** versi gratis.
 2. Catat `host`, `port`, `user`, `password`, dan nama database.
-   Buat database `tk_angkasa8` bila belum ada.
+   Buat database `website_tk_db` bila belum ada.
 3. Unduh **CA certificate** (`ca.pem`) dari halaman service, simpan sebagai
    `docker/aiven-ca.pem` di repo. File ini akan ikut ke dalam image.
 
-### Opsi B — TiDB Cloud Serverless (5 GB gratis)
+### Opsi B: TiDB Cloud Serverless (5 GB gratis)
 
-1. Buat cluster **Serverless** → buat database `tk_angkasa8`.
+1. Buat cluster **Serverless** → buat database `website_tk_db`.
 2. Catat host, port `4000`, user, dan password.
 3. Karena sertifikatnya dari CA publik, cukup set:
    `MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt`
@@ -71,15 +71,15 @@ Render (Docker: PHP 8.3 + Apache)  ──►  MySQL eksternal (Aiven/TiDB)
 ## 4. Deploy di Render
 
 1. Masuk Render → **New** → **Blueprint** → pilih repo GitHub.
-   Render membaca `render.yaml` dan membuat web service `tk-angkasa8`.
+   Render membaca `render.yaml` dan membuat web service `website-tk`.
 2. Isi variabel yang diminta (`sync: false`):
-   - `APP_KEY` — hasil langkah 3.
-   - `APP_URL` — `https://tk-angkasa8.onrender.com` (sesuaikan dengan nama
+   - `APP_KEY`: hasil langkah 3.
+   - `APP_URL`: `https://website-tk.onrender.com` (sesuaikan dengan nama
      service; bisa diubah setelah deploy pertama).
    - `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`.
-   - `MYSQL_ATTR_SSL_CA` — path CA sesuai langkah 2.
+   - `MYSQL_ATTR_SSL_CA`: path CA sesuai langkah 2.
    - `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_BUCKET`,
-     `AWS_ENDPOINT`, `AWS_URL` — dari langkah 1.
+     `AWS_ENDPOINT`, `AWS_URL`: dari langkah 1.
 3. Klik **Apply** / **Deploy**. Proses build memasang Composer, ekstensi PHP,
    dan menjalankan migrasi saat container start.
 4. Setelah deploy, buka URL Render. Halaman publik harus tampil.
@@ -93,7 +93,7 @@ komputer lokal dengan kredensial database produksi.
 ```powershell
 $env:DB_HOST = "host-dari-aiven-atau-tidb"
 $env:DB_PORT = "3306"          # TiDB: 4000
-$env:DB_DATABASE = "tk_angkasa8"
+$env:DB_DATABASE = "website_tk_db"
 $env:DB_USERNAME = "user"
 $env:DB_PASSWORD = "kata-sandi"
 $env:MYSQL_ATTR_SSL_CA = "C:\path\ca.pem"   # TiDB: biarkan kosong
@@ -109,8 +109,8 @@ Logo lama masih ada di `storage/app/public`. Setelah login ke dashboard:
 1. Buka **Pengaturan Situs** → unggah ulang logo.
 2. Simpan. Berkas baru otomatis masuk ke R2.
 
-Alternatif: unggah manual berkas `logo/WPR5yJWGzXBy3PUk6XQAarcJBAGwO45TaH3Ds1fM.jpg`
-ke bucket R2 pada folder `logo/`.
+Alternatif: unggah manual berkas logo dari folder `logo/` di komputer ke bucket R2
+pada folder `logo/`.
 
 ## 7. Verifikasi
 
@@ -119,7 +119,7 @@ ke bucket R2 pada folder `logo/`.
 - [ ] Unggah foto program → gambar tampil (berarti R2 benar).
 - [ ] Ganti logo → logo baru tampil.
 - [ ] `sitemap.xml` dan `robots.txt` dapat dibuka.
-- [ ] Tidak ada banner demo; tidak ada teks `[CONTOH]`.
+- [ ] Tidak ada banner demo.
 
 ## 8. Perawatan
 

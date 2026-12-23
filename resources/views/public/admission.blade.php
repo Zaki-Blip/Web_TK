@@ -10,7 +10,7 @@
     $whatsappUrl = $admission->whatsappUrl() ?: $site?->whatsappUrl();
 @endphp
 
-@section('title', 'Informasi PPDB — '.$schoolName)
+@section('title', 'Informasi PPDB | '.$schoolName)
 @section('meta_description', 'Informasi periode, persyaratan, dan alur PPDB '.$schoolName.'.')
 
 @section('content')

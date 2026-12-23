@@ -116,7 +116,7 @@ class PublicSeoAndLinksTest extends TestCase
         // Halaman lain memakai judul uniknya sendiri, tetapi tetap memuat nama sekolah.
         $this->get('/kontak')
             ->assertOk()
-            ->assertSee('Kontak — Sekolah Uji');
+            ->assertSee('Kontak | Sekolah Uji');
     }
 
     public function test_pagination_tampil_saat_data_lebih_dari_satu_halaman(): void

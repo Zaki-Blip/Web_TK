@@ -1,4 +1,4 @@
-# PROJECT SPEC — WEBSITE PROFIL TK ANGKASA 8 (v2)
+# PROJECT SPEC: WEBSITE PROFIL TK (v2)
 
 > Cara pakai: simpan file ini sebagai `PROJECT_SPEC.md` di root proyek. Ini adalah referensi tetap.
 > Untuk setiap sesi kerja, gunakan "PROMPT PER FASE" di bagian 18 (pendek), bukan menempel ulang seluruh file ini.
@@ -27,10 +27,10 @@
 
 ## 1. KONTEKS PROYEK
 
-**Nama:** Website Profil TK Angkasa 8
+**Nama:** Website Profil TK
 
-**Alamat awal (dapat dikoreksi lewat admin):**
-Jl. Raya Pd. Gede No. 7, RT.7/RW.3, Halim Perdanakusuma, Kecamatan Makasar, Kota Jakarta Timur, DKI Jakarta 13610.
+**Alamat awal (diisi lewat admin):**
+[ALAMAT BELUM DIKONFIRMASI]
 
 **Tujuan:**
 1. Website profil sekolah yang profesional dan mudah diakses.
@@ -57,7 +57,7 @@ Versi target (cocokkan dengan hasil pengecekan; jika tidak cocok, laporkan dan t
 | Bootstrap | 5.3 (via CDN atau npm; pilih yang paling sederhana, dokumentasikan) |
 | Bootstrap Icons | versi terbaru yang stabil |
 | OS lokal | Windows, Laragon |
-| Database name | `tk_angkasa8_db` (ubah di `.env` jika sudah ada nama lain) |
+| Database name | `website_tk_db` (ubah di `.env` jika sudah ada nama lain) |
 | Timezone | `Asia/Jakarta` |
 | Locale | `id` (antarmuka berbahasa Indonesia, format tanggal Indonesia) |
 
@@ -126,7 +126,7 @@ Definisikan sebagai CSS variables di satu file CSS kustom, dan timpa variabel Bo
 7. Mobile-first; uji di 360, 768, 1024, 1440 px.
 8. Sebelum ada foto asli, gunakan placeholder netral (blok warna lembut + ikon), bukan foto stok anak.
 
-Jangan menyalin website sekolah lain. Website SMP Angkasa Halim Perdanakusuma hanya referensi struktur informasi.
+Jangan menyalin website sekolah lain. Gunakan referensi struktur informasi hanya sebagai inspirasi.
 
 ---
 
@@ -170,7 +170,7 @@ Prefix `/admin`. Hanya untuk pengguna login dengan role `admin`. Tanpa registras
 | Berita | `/admin/news` | CRUD, slug unik, tanggal publikasi, draft/publish/unpublish |
 | PPDB | `/admin/admission` | Judul, deskripsi, jadwal, persyaratan, alur, biaya (opsional), status, nomor WhatsApp (divalidasi) |
 | Pengaturan | `/admin/settings` | Nama tampilan, logo, alamat, telepon, email, jam operasional, URL Maps, nomor WhatsApp, SEO dasar |
-| Akun | — | Pembuatan admin lewat seeder atau artisan command (`php artisan app:create-admin`), password dibaca dari input/env, bukan hardcode. Admin dapat mengubah password sendiri. Satu role cukup |
+| Akun | kosong | Pembuatan admin lewat seeder atau artisan command (`php artisan app:create-admin`), password dibaca dari input/env, bukan hardcode. Admin dapat mengubah password sendiri. Satu role cukup |
 
 **Keputusan teknis tetap:**
 - **Autentikasi:** gunakan guard/session bawaan Laravel dengan controller login sederhana (tanpa Breeze/Jetstream agar tidak menambah paket). Middleware `admin` memeriksa login + role di server.
@@ -203,11 +203,11 @@ Tabel (sesuaikan tipe kolom dengan kebutuhan; foreign key hanya jika ada relasi 
 
 ## 8. DATA DEMO
 
-- Data demo **hanya** lewat `DemoSeeder` terpisah, **tidak** dipanggil otomatis oleh `DatabaseSeeder` di produksi (aktifkan lewat `php artisan db:seed --class=DemoSeeder` atau kondisi `APP_ENV=local`).
-- Semua teks demo diawali `[CONTOH]` agar jelas bukan data sekolah.
-- Data demo tidak boleh berisi klaim faktual tentang sekolah (akreditasi, jumlah guru, fasilitas spesifik).
-- Seeder produksi (`DatabaseSeeder`) hanya membuat record kosong untuk profil, pengaturan, dan PPDB berisi placeholder netral. Admin dibuat lewat command, bukan seeder dengan password tetap.
-- Jika `APP_ENV=local` dan data demo aktif, tampilkan banner kecil "Versi demo — bukan website resmi".
+- `DatabaseSeeder` hanya membuat record kosong untuk profil, pengaturan, dan PPDB berisi placeholder netral.
+- Untuk demo lokal tersedia `DummyDataSeeder` opsional yang mengisi seluruh konten dan membuat ilustrasi dummy. Seeder ini tidak dijalankan otomatis oleh `DatabaseSeeder`.
+- Admin dibuat lewat command, bukan seeder dengan password tetap.
+- Data yang belum ada harus memakai placeholder netral dan tidak boleh berisi klaim faktual tentang sekolah (akreditasi, jumlah guru, fasilitas spesifik).
+- Jika `DEMO_MODE=true`, tampilkan banner kecil "Versi demo, bukan website resmi".
 
 ---
 
@@ -306,7 +306,7 @@ Jangan mengklaim test lulus jika belum dijalankan.
 |---|---|
 | 1 Inspeksi | Laporan inspeksi lengkap, versi teknologi tercatat, rencana dan daftar pertanyaan ke sekolah dibuat, belum ada file proyek yang diubah |
 | 2 Fondasi | `php artisan serve` jalan tanpa error, `migrate:status` bersih, layout publik+admin tampil, route dasar mengembalikan 200, `.gitignore`/`.env.example` benar |
-| 3 Publik | Semua route publik 200 dengan DB kosong dan dengan DemoSeeder; responsif di 4 viewport; test publik lulus |
+| 3 Publik | Semua route publik 200 dengan DB kosong; responsif di 4 viewport; test publik lulus |
 | 4 Dashboard | Login/logout, middleware, semua CRUD, upload, status publikasi berfungsi; test admin lulus |
 | 5 Pengujian | `php artisan test` hijau; daftar bug yang ditemukan dan diperbaiki dilaporkan; cek keamanan (bagian 13) terpenuhi |
 | 6 Demo & dokumentasi | README, dokumentasi DB/route, panduan admin, panduan deployment+backup, daftar konfirmasi sekolah, dan daftar keterbatasan tersedia; proyek bisa dijalankan dari nol mengikuti README |
@@ -330,7 +330,7 @@ Berhenti setelah laporan. Jangan lanjut ke fase berikutnya sebelum saya minta.
 
 ## 18. PROMPT PER FASE (TEMPEL SATU PER SATU)
 
-### Fase 1 — Inspeksi dan perencanaan
+### Fase 1: Inspeksi dan perencanaan
 ```
 Baca PROJECT_SPEC.md sepenuhnya. Kerjakan FASE 1 saja.
 
@@ -341,7 +341,7 @@ Baca PROJECT_SPEC.md sepenuhnya. Kerjakan FASE 1 saja.
 - Laporkan sesuai bagian 17 lalu berhenti.
 ```
 
-### Fase 2 — Fondasi
+### Fase 2: Fondasi
 ```
 Baca PROJECT_SPEC.md. Kerjakan FASE 2 saja, sesuai hasil inspeksi Fase 1.
 
@@ -349,15 +349,15 @@ Siapkan proyek (buat baru atau lanjutkan yang ada), konfigurasi .env dan databas
 Jalankan pemeriksaan sesuai Definition of Done Fase 2, perbaiki error, lalu laporkan (bagian 17) dan berhenti.
 ```
 
-### Fase 3 — Website publik
+### Fase 3: Website publik
 ```
 Baca PROJECT_SPEC.md. Kerjakan FASE 3 saja.
 
-Bangun satu halaman/modul pada satu waktu: Beranda, Profil, Program, Fasilitas, Galeri, Berita (+detail), PPDB, Kontak. Buat migrations, model, dan DemoSeeder yang diperlukan (data berawalan [CONTOH]). Pastikan tidak error saat database kosong, responsif, dan SEO dasar terpasang. Tulis feature test publik.
+Bangun satu halaman/modul pada satu waktu: Beranda, Profil, Program, Fasilitas, Galeri, Berita (+detail), PPDB, Kontak. Buat migrations dan model yang diperlukan (tanpa seeder data contoh). Pastikan tidak error saat database kosong, responsif, dan SEO dasar terpasang. Tulis feature test publik.
 Periksa sesuai Definition of Done Fase 3, perbaiki, laporkan, dan berhenti.
 ```
 
-### Fase 4 — Database dan dashboard
+### Fase 4: Database dan dashboard
 ```
 Baca PROJECT_SPEC.md. Kerjakan FASE 4 saja.
 
@@ -365,14 +365,14 @@ Urutan: autentikasi + middleware admin + throttle + command pembuat admin, dashb
 Periksa sesuai Definition of Done Fase 4, perbaiki, laporkan, dan berhenti.
 ```
 
-### Fase 5 — Pengujian
+### Fase 5: Pengujian
 ```
 Baca PROJECT_SPEC.md. Kerjakan FASE 5 saja.
 
 Jalankan seluruh test, audit keamanan (bagian 13), SEO (bagian 12), aksesibilitas (bagian 14), dan cek tampilan di 360/768/1024/1440 px. Perbaiki temuan. Laporkan bug yang ditemukan dan diperbaiki, lalu berhenti.
 ```
 
-### Fase 6 — Demo dan dokumentasi
+### Fase 6: Demo dan dokumentasi
 ```
 Baca PROJECT_SPEC.md. Kerjakan FASE 6 saja.
 

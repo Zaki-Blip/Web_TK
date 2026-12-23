@@ -5,7 +5,7 @@
     $whatsappUrl = $site?->whatsappUrl();
 @endphp
 
-@section('title', 'Kontak — '.$schoolName)
+@section('title', 'Kontak | '.$schoolName)
 @section('meta_description', 'Alamat, kontak, dan lokasi '.$schoolName.'.')
 
 @section('content')

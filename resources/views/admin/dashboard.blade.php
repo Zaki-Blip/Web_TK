@@ -81,7 +81,7 @@
                     <td>
                         <a href="{{ route('admin.news.edit', $item) }}" class="fw-semibold">{{ $item->title }}</a>
                     </td>
-                    <td>{{ $item->published_at ? \App\Support\IndonesianDate::long($item->published_at) : '—' }}</td>
+                    <td>{{ $item->published_at ? \App\Support\IndonesianDate::long($item->published_at) : '-' }}</td>
                     <td><x-admin.status-badge :state="$item->displayStatus()" /></td>
                 </tr>
             @empty
@@ -103,7 +103,7 @@
         <ul class="mb-0">
             <li>Isi data sekolah yang sebenarnya sebelum website dipublikasikan sebagai situs resmi.</li>
             <li>Unggah foto anak hanya setelah ada izin dari orang tua/wali.</li>
-            <li>Data contoh (<code>[CONTOH]</code>) harus dihapus atau diganti sebelum digunakan publik.</li>
+            <li>Data placeholder wajib diganti sebelum situs digunakan publik.</li>
         </ul>
     </div>
 @endsection

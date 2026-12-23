@@ -47,7 +47,7 @@
                         <span class="text-muted-soft small">{{ $item->slug }}</span>
                     </td>
                     <td>
-                        {{ $item->published_at ? \App\Support\IndonesianDate::longWithTime($item->published_at) : '—' }}
+                        {{ $item->published_at ? \App\Support\IndonesianDate::longWithTime($item->published_at) : '-' }}
                     </td>
                     <td>
                         <x-admin.status-badge :state="$item->displayStatus()" />

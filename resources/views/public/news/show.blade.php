@@ -4,7 +4,7 @@
     $schoolName = $site?->school_name ?: config('school.fallback.school_name');
 @endphp
 
-@section('title', $news->title.' — '.$schoolName)
+@section('title', $news->title.' | '.$schoolName)
 @section('meta_description', $news->excerpt ?: \Illuminate\Support\Str::limit(strip_tags($news->body), 150))
 @section('og_type', 'article')
 

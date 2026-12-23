@@ -15,11 +15,11 @@ Panduan ini ditulis untuk pengelola sekolah (bukan programmer).
 
 ## Mengenal halaman dashboard
 
-- **Dashboard** — jumlah program, fasilitas, galeri, dan berita; daftar berita
+- **Dashboard**: jumlah program, fasilitas, galeri, dan berita; daftar berita
   terbaru; tombol akses cepat untuk menambah konten.
-- **Sidebar kiri** — menu semua modul. Di layar HP, menu ini berupa deretan
+- **Sidebar kiri**: menu semua modul. Di layar HP, menu ini berupa deretan
   tombol yang bisa digeser ke samping.
-- **Status publikasi** — setiap konten punya pilihan **Draf** (belum tampil) atau
+- **Status publikasi**: setiap konten punya pilihan **Draf** (belum tampil) atau
   **Terbit** (tampil di website).
 - **Hapus** selalu meminta konfirmasi lebih dulu.
 
@@ -60,10 +60,10 @@ lama tetap dipakai.
 1. Menu **Berita** → **Tulis berita**.
 2. Isi judul, ringkasan (maks. 300 karakter), dan isi berita.
 3. Pilih status:
-   - **Draf** — belum tampil.
-   - **Terbit** — tampil di website. Bila tanggal publikasi dikosongkan, sistem
+   - **Draf**: belum tampil.
+   - **Terbit**: tampil di website. Bila tanggal publikasi dikosongkan, sistem
      memakai waktu saat disimpan.
-   - **Terbit dengan tanggal mendatang** — tampil otomatis setelah tanggal tersebut
+   - **Terbit dengan tanggal mendatang**: tampil otomatis setelah tanggal tersebut
      lewat (di dashboard ditandai "Terjadwal").
 4. Isi berita berupa **teks biasa**. Enter untuk baris baru. Jangan menulis kode HTML;
    HTML akan ditampilkan sebagai teks.
@@ -71,7 +71,7 @@ lama tetap dipakai.
 ## Informasi PPDB
 
 Isi periode/jadwal, persyaratan, alur pendaftaran, informasi biaya, dan nomor
-WhatsApp. Hilangkan centang **Aktif** bila PPDB sedang tutup — halaman publik akan
+WhatsApp. Hilangkan centang **Aktif** bila PPDB sedang tutup, halaman publik akan
 menampilkan pesan netral beserta kontak sekolah.
 
 Nomor WhatsApp ditulis dalam format internasional tanpa tanda `+`, misalnya
@@ -83,7 +83,7 @@ Berisi identitas dan kontak yang dipakai di seluruh website: nama sekolah, alama
 telepon, email, jam operasional, WhatsApp, tautan Google Maps, serta judul dan
 deskripsi untuk mesin pencari (SEO).
 
-- **Judul meta** sebaiknya singkat, mis. `TK Angkasa 8 — Jakarta Timur`.
+- **Judul meta** sebaiknya singkat, mis. `Nama TK, Kota`.
 - **Deskripsi meta** maksimal sekitar 160 karakter.
 
 ## Akun Saya
@@ -110,10 +110,6 @@ Periksa status (harus **Terbit**) dan tanggal publikasi (tidak boleh di masa dep
 
 **Program/fasilitas/foto tidak tampil di website.**
 Pastikan statusnya **Terbit**, bukan **Draf**.
-
-**Ingin menghapus data contoh `[CONTOH]`.**
-Hapus lewat daftar modul masing-masing, lalu isi dengan data sekolah yang sebenarnya.
-Setelah itu set `DEMO_MODE=false` agar banner demo hilang.
 
 **Website menampilkan "Belum dikonfirmasi".**
 Artinya data tersebut belum diisi di **Pengaturan Situs**.

@@ -2,11 +2,10 @@
 
 Panduan ini untuk pengelola sistem yang akan memasang website di server.
 Website **belum boleh diumumkan sebagai situs resmi** sebelum data sekolah
-dikonfirmasi (lihat [konfirmasi-sekolah.md](konfirmasi-sekolah.md)).
+dikonfirmasi.
 
-## 1. Sebelum online — daftar periksa
+## 1. Sebelum online: daftar periksa
 
-- [ ] Data `[CONTOH]` sudah dihapus/diganti dengan data sekolah yang sebenarnya.
 - [ ] `DEMO_MODE=false` sehingga banner demo tidak tampil.
 - [ ] `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://domain-sekolah`.
 - [ ] Akun admin percobaan dihapus, akun resmi dibuat dengan kata sandi kuat.
@@ -19,7 +18,7 @@ dikonfirmasi (lihat [konfirmasi-sekolah.md](konfirmasi-sekolah.md)).
 ## 2. Konfigurasi `.env` produksi
 
 ```dotenv
-APP_NAME="TK Angkasa 8"
+APP_NAME="Website Profil TK"
 APP_ENV=production
 APP_KEY=base64:...            # hasil php artisan key:generate
 APP_DEBUG=false
@@ -84,7 +83,7 @@ Catatan:
 server {
     listen 443 ssl;
     server_name domain-sekolah.sch.id;
-    root /var/www/tk-angkasa8/public;
+    root /var/www/website-tk/public;
 
     index index.php;
     client_max_body_size 4M;
@@ -128,7 +127,7 @@ lalu `php artisan optimize` kembali.
 
 | Data | Lokasi |
 |---|---|
-| Database | seluruh tabel `tk_angkasa8_db` |
+| Database | seluruh tabel `website_tk_db` |
 | Gambar unggahan | `storage/app/public/` |
 | Konfigurasi | `.env` (simpan di tempat aman, jangan di folder publik) |
 
@@ -137,13 +136,13 @@ lalu `php artisan optimize` kembali.
 **Windows / Laragon** (jalankan di folder proyek):
 
 ```powershell
-& "C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysqldump.exe" -u root tk_angkasa8_db > "backup\tk_angkasa8_$(Get-Date -Format yyyy-MM-dd).sql"
+& "C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysqldump.exe" -u root website_tk_db > "backup\website_tk_$(Get-Date -Format yyyy-MM-dd).sql"
 ```
 
 **Linux server:**
 
 ```bash
-mysqldump -u USER -p tk_angkasa8_db > backup/tk_angkasa8_$(date +%F).sql
+mysqldump -u USER -p website_tk_db > backup/website_tk_$(date +%F).sql
 ```
 
 ### Backup gambar
@@ -169,7 +168,7 @@ tar -czf backup/uploads_$(date +%F).tar.gz storage/app/public
 ### Mengembalikan (restore)
 
 ```bash
-mysql -u USER -p tk_angkasa8_db < backup/tk_angkasa8_2026-10-20.sql
+mysql -u USER -p website_tk_db < backup/website_tk_2026-10-20.sql
 ```
 
 Lalu ekstrak kembali `uploads_...zip` ke `storage/app/public/`, jalankan

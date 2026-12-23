@@ -76,7 +76,7 @@
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
             <p class="mb-0">&copy; {{ now()->year }} {{ $schoolName }}. Seluruh hak dilindungi.</p>
             @if (config('school.demo_mode'))
-                <p class="mb-0">Versi demo — bukan website resmi sekolah.</p>
+                <p class="mb-0">Versi demo, bukan website resmi sekolah.</p>
             @endif
         </div>
     </div>

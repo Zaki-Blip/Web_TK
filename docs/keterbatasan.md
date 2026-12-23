@@ -79,8 +79,8 @@ kesalahpahaman saat serah terima.
 
 ## Sebelum dianggap selesai
 
-1. Konfirmasi seluruh data pada [konfirmasi-sekolah.md](konfirmasi-sekolah.md).
-2. Ganti/hapus data `[CONTOH]` dan akun percobaan.
+1. Pastikan seluruh data sekolah sudah dikonfirmasi.
+2. Hapus akun percobaan.
 3. Set `DEMO_MODE=false`, `APP_ENV=production`, `APP_DEBUG=false`.
 4. Pasang HTTPS, jalankan `storage:link`, dan uji backup/restore.
 5. Minta persetujuan tertulis sebelum situs diumumkan sebagai situs resmi.

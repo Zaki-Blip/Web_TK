@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Program — '.($site?->school_name ?: config('school.fallback.school_name')))
+@section('title', 'Program | '.($site?->school_name ?: config('school.fallback.school_name')))
 @section('meta_description', 'Program pembelajaran yang dipublikasikan '.($site?->school_name ?: config('school.fallback.school_name')).'.')
 
 @section('content')

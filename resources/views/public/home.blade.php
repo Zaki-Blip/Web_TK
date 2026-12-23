@@ -2,6 +2,7 @@
 
 @php
     $schoolName = $site?->school_name ?: config('school.fallback.school_name');
+    $heroItem = $galleryItems->first();
 
     // Ringkasan data kontak yang sudah benar-benar diisi (tidak menampilkan placeholder).
     $facts = [];
@@ -19,7 +20,7 @@
     }
 @endphp
 
-@section('title', $site?->meta_title ?: $schoolName.' — Taman Kanak-Kanak di Jakarta Timur')
+@section('title', $site?->meta_title ?: $schoolName.' | Taman Kanak-Kanak')
 @section('meta_description', $site?->meta_description ?: 'Profil, program, fasilitas, galeri, berita, dan informasi PPDB '.$schoolName.'.')
 
 @section('content')
@@ -49,10 +50,16 @@
 
                 <div class="col-lg-5 offset-lg-1">
                     <div class="tk-hero-media">
-                        <span class="text-center px-3">
-                            <i class="bi bi-image d-block mb-2" style="font-size: 2.25rem;" aria-hidden="true"></i>
-                            Foto sekolah belum tersedia
-                        </span>
+                        @if ($heroItem?->imageUrl())
+                            <img src="{{ $heroItem->imageUrl() }}" alt="Ilustrasi kegiatan {{ $heroItem->title }}"
+                                 width="800" height="500" loading="eager" decoding="async"
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        @else
+                            <span class="text-center px-3">
+                                <i class="bi bi-image d-block mb-2" style="font-size: 2.25rem;" aria-hidden="true"></i>
+                                Foto sekolah belum tersedia
+                            </span>
+                        @endif
                     </div>
                 </div>
             </div>

@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Halaman tidak ditemukan — ' . config('school.fallback.school_name'))
+@section('title', 'Halaman tidak ditemukan | ' . config('school.fallback.school_name'))
 @section('meta_description', 'Halaman yang Anda cari tidak ditemukan.')
 @section('robots', 'noindex, follow')
 
