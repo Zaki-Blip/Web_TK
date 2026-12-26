@@ -8,6 +8,16 @@ Dibangun dengan Laravel 13, MySQL, dan Bootstrap 5.3 tanpa proses build (tanpa N
 > "Versi demo, bukan website resmi". Ganti seluruh data placeholder sebelum
 > situs dipakai sebagai situs resmi.
 
+## Tangkapan layar
+
+![Beranda Website Profil TK](docs/screenshots/beranda.png)
+
+| Halaman Galeri | Halaman Login Admin |
+| --- | --- |
+| ![Halaman Galeri](docs/screenshots/galeri.png) | ![Halaman Login Admin](docs/screenshots/admin-login.png) |
+
+> Tangkapan layar diambil dengan data dummy dari `DummyDataSeeder`.
+
 ## Fitur
 
 - **Publik:** beranda, profil, program, fasilitas, galeri (lightbox), berita + detail,
